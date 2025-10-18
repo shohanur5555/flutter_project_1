@@ -9,7 +9,7 @@ import 'enrollment_page.dart';
 class HomePage extends StatelessWidget {
   HomePage({super.key});
 
-  final List<Course> courseList = [
+  final List<Course> courseList = [ //item update
     Course(
       id: 1,
       title: 'Dart & Flutter',
