@@ -3,27 +3,20 @@ import 'package:flutter_project/coustom_widget/const.dart';
 import 'package:flutter_project/models/course.dart';
 import 'package:flutter_project/models/enrollment.dart';
 import 'package:flutter_project/models/student.dart';
+import 'package:flutter_project/providers/app_data_provider.dart';
+import 'package:provider/provider.dart';
 
 class CourseDetailsPage extends StatelessWidget {
   const CourseDetailsPage({
     required this.course,
-    required this.students,
-    required this.enrollments,
     super.key,
   });
 
   final Course course;
-  final List<Student> students;
-  final List<Enrollment> enrollments;
 
   @override
   Widget build(BuildContext context) {
-    final List<Enrollment> enrollmentForSpecificCourse = enrollments.where((en) => course.id == en.courseId).toList();
-    final List<Student> studentForSpecificCourse = [];
-    for(final enrollment in enrollmentForSpecificCourse){
-      final student = students.firstWhere((stu) => stu.id == enrollment.studentId);
-      studentForSpecificCourse.add(student);
-    }
+    final studentList = context.read<AppDataProvider>().getStudentByCourseId(course.id);
     return Scaffold(
       appBar: AppBar(title: Text(course.title)),
       body: ListView(
@@ -43,7 +36,7 @@ class CourseDetailsPage extends StatelessWidget {
           ),
           Column(
             children:
-              studentForSpecificCourse.map((student) => ListTile(
+            studentList.map((student) => ListTile(
                 title: Text(student.name),
                 subtitle: Text(student.email),
               )).toList(),

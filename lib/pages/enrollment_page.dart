@@ -4,13 +4,14 @@ import 'package:flutter_project/models/course.dart';
 import 'package:flutter_project/models/enrollment.dart';
 import 'package:flutter_project/models/student.dart';
 import 'package:flutter_project/pages/helper_function.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/app_data_provider.dart';
 
 class EnrollmentPage extends StatefulWidget {
-  const EnrollmentPage({required this.course, required this.onSave, super.key});
+  const EnrollmentPage({required this.course, super.key});
 
   final Course course;
-  final Function (Enrollment, Student)onSave;
-
   @override
   State<EnrollmentPage> createState() => _EnrollmentPageState();
 }
@@ -53,7 +54,8 @@ class _EnrollmentPageState extends State<EnrollmentPage> {
                   date: DateTime.now().toIso8601String(),
                   paymentStatus: 'paid',
                 );
-                widget.onSave(enrollment, student);
+                context.read<AppDataProvider>().addStudent(student);
+                context.read<AppDataProvider>().addEnrollment(enrollment);
                 Navigator.pop(context);
               }
             },
