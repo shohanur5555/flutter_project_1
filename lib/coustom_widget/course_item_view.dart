@@ -7,8 +7,10 @@ class CourseItemView extends StatelessWidget {
   const CourseItemView({
     required this.course,
     required this.onEnrollmentPressed,
+    required this.onDetailsButtonPressed,
     super.key,
   });
+  final VoidCallback onDetailsButtonPressed;
 
   final Course course;
   final VoidCallback onEnrollmentPressed;
@@ -38,7 +40,7 @@ class CourseItemView extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: onDetailsButtonPressed,
               label: Text('SEE DETAILS'),
               icon: Icon(Icons.arrow_forward),
               iconAlignment: IconAlignment.end,
